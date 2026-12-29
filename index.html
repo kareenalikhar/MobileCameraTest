@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080f1c">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Mobile Camera Test · SkyGuard AI</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./camera.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 36 40" width="34" height="38" aria-hidden="true">
+        <path d="M18 2 34 9 32 25 18 38 4 25 2 9Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path fill="currentColor" d="M18 8 30 21 18 16 6 21ZM18 20 26 25 18 32 10 25Z"/>
+      </svg>
+      <span>SkyGuard <b>AI</b></span>
+    </div>
+    <span class="tag">Local only</span>
+  </div></header>
+  <main class="wrap">
+    <h1>Mobile Camera Test</h1>
+    <p>Check your camera without recording or uploading video.</p>
+    <div class="layout">
+      <section class="monitor" aria-label="Camera preview">
+        <div class="screen">
+          <video muted autoplay playsinline hidden aria-label="Live camera preview"></video>
+          <div id="empty">
+            <svg viewBox="0 0 64 64" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <rect x="6" y="16" width="36" height="32" rx="7"/>
+              <path d="M42 27 58 18V46L42 37Z"/>
+            </svg>
+            <span id="placeholder">Camera off</span>
+          </div>
+          <span id="live" hidden>● LIVE</span>
+        </div>
+      </section>
+      <section class="panel" aria-label="Camera controls">
+        <fieldset>
+          <legend>Camera</legend>
+          <div class="choices">
+            <label><input type="radio" name="lens" value="environment" checked><span>Rear</span></label>
+            <label><input type="radio" name="lens" value="user"><span>Front</span></label>
+          </div>
+        </fieldset>
+        <div class="actions">
+          <button id="start">Start Camera</button>
+          <button id="stop" disabled>Stop Camera</button>
+        </div>
+        <dl>
+          <div><dt>Permission</dt><dd id="permission">Not checked</dd></div>
+          <div><dt>Resolution</dt><dd id="resolution">—</dd></div>
+          <div><dt>Active camera</dt><dd id="active">—</dd></div>
+        </dl>
+        <p id="message" role="status" aria-live="polite">Choose a camera, then tap Start Camera.</p>
+        <noscript>Enable JavaScript to use the camera.</noscript>
+      </section>
+    </div>
+    <footer>Video stays on this device. The microphone is never requested.</footer>
+  </main>
+</body>
+</html>
